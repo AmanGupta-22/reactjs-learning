@@ -60,22 +60,44 @@
 
 // export default App
 //............................. usecontext  ..........................
-import { createContext, useState } from 'react'
-import ChildA from './components/UseContextHook/ChildA';
-const UserContext=createContext();
+// import { createContext, useState } from 'react'
+// import ChildA from './components/UseContextHook/ChildA';
+// const UserContext=createContext();
+// const App = () => {
+//   const [user,setUser]=useState({name:"love"});
+//   return (
+//     <div>
+//       <UserContext.Provider value={user}>
+//            <ChildA></ChildA>
+//       </UserContext.Provider>
+//     </div>
+//   )
+// }
+
+// export default App
+// export {UserContext}
+
+import React, { createContext, useState } from 'react'
+import ChildA from './components/UseContextHook/ChildA'
+import UseRefHook from './components/UseRefHook';
+const ThemeContext=createContext();
 const App = () => {
-  const [user,setUser]=useState({name:"love"});
+  const[theme,setTheme]=useState('light');
   return (
     <div>
-      <UserContext.Provider value={user}>
-           <ChildA></ChildA>
-      </UserContext.Provider>
+      <ThemeContext.Provider value={{theme,setTheme}}>
+        <div id='container' style={
+          {backgroundColor:theme==='light'?"beige":"black"}
+        }>
+          <ChildA/>
+        </div>
+      </ThemeContext.Provider>
+      <UseRefHook/>
+      
     </div>
   )
 }
 
 export default App
-export {UserContext}
-
-
+export {ThemeContext}
 

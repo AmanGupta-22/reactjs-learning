@@ -7,8 +7,8 @@
 html,body{
   height: 100%;
   width: 100%;
-  background-color: black;
-  color: white;
+  /* background-color: black;
+  color: white; */
 }
 .parent{
   padding: 20px;
@@ -45,4 +45,14 @@ border-radius: 5px;
 }
 #textId{
   margin: 20px;
+}
+#container{
+    height: 200px;
+    width: 200px;
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: beige;
 }
